@@ -9,9 +9,9 @@ echo "Verifying backup integrity..."
 sleep 2
 
 echo "Creating new namespace for clean recovery: 'demo-recovered'"
-kubectl create namespace demo-recovered
+kubectl create namespace demo-recovered --dry-run=client -o yaml | kubectl apply -f -
 # Apply clean room label immediately so it boots up safely
-kubectl label namespace demo-recovered environment=clean-room
+kubectl label namespace demo-recovered environment=clean-room --overwrite
 
 echo "Applying network isolation to the recovered namespace..."
 kubectl apply -f ../manifests/network/k8s-default-deny.yaml -n demo-recovered
@@ -19,8 +19,7 @@ kubectl apply -f ../manifests/network/k8s-default-deny.yaml -n demo-recovered
 echo "Restoring stateful application..."
 # In a real scenario, we would create a PVC from a VolumeSnapshot here.
 # For the demo, we'll re-apply the app manifests into the new namespace.
-# Remove the hardcoded namespace declaration from the objects so they can be deployed anywhere
-sed 's/namespace: demo-prod//g' ../demo-app/app.yaml | kubectl apply -f - -n demo-recovered
+kubectl apply -f ../demo-app/app.yaml -n demo-recovered
 
 echo "Waiting for recovered application to come online in the clean room..."
 kubectl wait --for=condition=ready pod -l app=postgres -n demo-recovered --timeout=120s

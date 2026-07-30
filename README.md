@@ -43,7 +43,8 @@ kubectl apply -f manifests/storage/snapshot-class.yaml
 # Wait for MinIO to be ready
 kubectl wait --for=condition=ready pod -l app=minio -n backup-system --timeout=120s
 
-# Deploy the demo app (deploy the namespace first, then the app in that namespace)
+# Deploy the demo app (create the namespace first, then deploy the app)
+kubectl create namespace demo-prod
 kubectl apply -f demo-app/app.yaml -n demo-prod
 ```
 

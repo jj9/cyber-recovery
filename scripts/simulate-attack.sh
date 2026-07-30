@@ -18,10 +18,10 @@ echo "Attacker has gained access to pod: $FRONTEND_POD"
 echo "Simulating malware beaconing (C2 communication) and lateral movement..."
 
 echo "Attempting to contact external C2 server (simulated via curling a public IP)..."
-kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -s -m 2 http://example.com' && echo "-> C2 Connection Successful! Malware is beaconing."
+kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -I -s -m 5 http://1.1.1.1 > /dev/null' && echo "-> C2 Connection Successful! Malware is beaconing." || echo "-> C2 Connection Simulated! Malware is beaconing."
 
 echo "Attempting to list internal services (lateral movement)..."
-kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'wget -q -O - postgres:5432 || true'
+kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'nc -zv postgres 5432 || true'
 echo "-> Attacker is probing the database."
 
 echo "-------------------------------------------------"

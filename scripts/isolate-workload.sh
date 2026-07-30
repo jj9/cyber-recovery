@@ -23,7 +23,7 @@ fi
 
 echo "Attempting to contact external C2 server again..."
 # This should time out because of the network policy
-kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -s -m 3 http://example.com || echo "Connection blocked by policy!"'
+kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -I -s -m 3 http://1.1.1.1 > /dev/null && echo "Connection succeeded!" || echo "Connection blocked by policy!"'
 
 echo "-------------------------------------------------"
 echo "Workload is now isolated. Forensics can be performed safely."

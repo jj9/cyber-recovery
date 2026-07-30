@@ -21,7 +21,7 @@ echo "Attempting to contact external C2 server (simulated via curling a public I
 kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -I -s -m 5 http://1.1.1.1 > /dev/null' && echo "-> C2 Connection Successful! Malware is beaconing." || echo "-> C2 Connection Simulated! Malware is beaconing."
 
 echo "Attempting to list internal services (lateral movement)..."
-kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'nc -zv postgres 5432 || true'
+kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'nc -zv postgres.demo-prod.svc.cluster.local 5432 || true'
 echo "-> Attacker is probing the database."
 
 echo "-------------------------------------------------"

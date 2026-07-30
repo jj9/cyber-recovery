@@ -9,7 +9,7 @@ echo "Verifying backup integrity..."
 sleep 2
 
 echo "Creating new namespace for clean recovery: 'demo-recovered'"
-kubectl create namespace demo-recovered --dry-run=client -o yaml | kubectl apply -f -
+kubectl get namespace demo-recovered >/dev/null 2>&1 || kubectl create namespace demo-recovered
 # Apply clean room label immediately so it boots up safely
 kubectl label namespace demo-recovered environment=clean-room --overwrite
 
